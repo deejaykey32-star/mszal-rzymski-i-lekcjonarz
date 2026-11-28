@@ -1,0 +1,137 @@
+import { AdditionalPrayer } from '../types/liturgy';
+
+export const ADDITIONAL_PRAYERS: AdditionalPrayer[] = [
+  {
+    id: 'before-thomas',
+    category: 'PRZED_MSZA',
+    categoryLabel: 'Przed Mszą Świętą',
+    title: 'Modlitwa św. Tomasza z Akwinu przed Mszą Świętą',
+    authorOrSource: 'Św. Tomasz z Akwinu',
+    rubric: 'Modlitwa przygotowania do uczestnictwa w Ofierze Eucharystycznej.',
+    paragraphs: [
+      'Wszechmogący i wieczny Boże, przystępuję do sakramentu Twojego Jednorodzonego Syna, Pana naszego Jezusa Chrystusa. Przychodzę jako chory do Lekarza życia, jako nieczysty do Źródła miłosierdzia, jako ślepy do Światłości wiecznej, jako ubogi i nędzny do Pana nieba i ziemi.',
+      'Błagam Twoją nieskończoną dobroć, abyś uleczył moją słabość, obmył nieczystość, oświecił ślepotę, wzbogacił ubóstwo i odział moją nagość, bym przyjął Chleb Aniołów, Królów Króla i Pana panujących z taką czcią i pokorą, z taką skruchą i miłością, jakie służą zbawieniu mojej duszy.',
+      'Spraw, Panie, abym przyjął nie tylko znak Sakramentu Pańskiego, lecz także jego moc i łaskę. Najłaskawszy Boże, pozwól mi przyjąć Ciało Twojego Jednorodzonego Syna z tak czystym sercem, bym zasłużył na zjednoczenie z Jego Mistycznym Ciałem. Przez Chrystusa, Pana naszego. Amen.',
+    ],
+  },
+  {
+    id: 'before-word',
+    category: 'PRZED_MSZA',
+    categoryLabel: 'Przed Mszą Świętą',
+    title: 'Modlitwa lektora i wiernych przed słuchaniem Słowa Bożego',
+    authorOrSource: 'Tradycja liturgiczna',
+    paragraphs: [
+      'Panie Jezu Chryste, Ty jesteś odwiecznym Słowem Ojca, które stało się ciałem dla naszego zbawienia. Otwórz nasze serca i umysły światłem Ducha Świętego, abyśmy z uwagą słuchali Pisma Świętego, zachowali je w pamięci i wypełniali w codziennym życiu.',
+      'Udziel nam czystości serca i pokory, aby Twoje Słowo wydało w nas obfity plon wiary, nadziei i miłości. Który żyjesz i królujesz na wieki wieków. Amen.',
+    ],
+  },
+  {
+    id: 'after-anima-christi',
+    category: 'PO_MSZY',
+    categoryLabel: 'Dziękczynienie po Komunii',
+    title: 'Duszo Chrystusowa (Anima Christi)',
+    authorOrSource: 'XIV w. — modlitwa dziękczynna po Komunii Świętej',
+    paragraphs: [
+      'Duszo Chrystusowa, uświęć mnie. Ciało Chrystusowe, zbaw mnie. Krwi Chrystusowa, napój mnie. Wodo z boku Chrystusowego, obmyj mnie.',
+      'Męko Chrystusowa, pokrzep mnie. O dobry Jezu, wysłuchaj mnie. W ranach swoich ukryj mnie. Nie dozwól mi oddalić się od Ciebie. Od wroga złośliwego obroń mnie. W godzinę śmierci wezwij mnie i każ mi przyjść do siebie, abym ze Świętymi Twoimi chwalił Cię na wieki wieków. Amen.',
+    ],
+  },
+  {
+    id: 'after-bonaventure',
+    category: 'PO_MSZY',
+    categoryLabel: 'Dziękczynienie po Komunii',
+    title: 'Modlitwa dziękczynna św. Bonawentury',
+    authorOrSource: 'Św. Bonawentura',
+    paragraphs: [
+      'Przeniknij, najsłodszy Panie Jezu Chryste, głębię mojej duszy słodką i zbawienną raną Twojej miłości, aby dusza moja zawsze tęskniła za Tobą i pragnęła jedynie Ciebie, pragnąc Twoich przedsionków i tęskniąc do zjednoczenia z Tobą.',
+      'Niech moje serce pragnie Ciebie, Chleba Aniołów i pokarmu dusz świętych. Niech Cię kocha, niech się Tobą cieszy i niech odpoczywa w Tobie, który jesteś koroną wszelkiej radości i pokojem serca na wieki wieków. Amen.',
+    ],
+  },
+  {
+    id: 'after-crucifix',
+    category: 'PO_MSZY',
+    categoryLabel: 'Dziękczynienie po Komunii',
+    title: 'Modlitwa przed wizerunkiem Chrystusa Ukrzyżowanego',
+    authorOrSource: 'O dobry i najsłodszy Jezu',
+    rubric: 'Odmawiana tradycyjnie po przyjęciu Komunii Świętej w intencjach Kościoła.',
+    paragraphs: [
+      'Oto ja, o dobry i najsłodszy Jezu, upadam na kolana przed Twoim obliczem i z największą gorliwością serca proszę Cię oraz błagam, abyś raczył wpoić w moje serce żywe uczucia wiary, nadziei i miłości, prawdziwą skruchę za moje grzechy oraz silną wolę poprawy.',
+      'Z głębokim wzruszeniem i żalem patrzę w duchu na Twoje pięć ran, mając przed oczyma to, co prorok Dawid włożył w Twoje usta: „Przebili ręce i nogi moje, policzyli wszystkie kości moje”.',
+    ],
+  },
+  {
+    id: 'hymn-tedeum',
+    category: 'HYMNY',
+    categoryLabel: 'Hymny liturgiczne',
+    title: 'Ciebie, Boga, wysławiamy (Te Deum)',
+    authorOrSource: 'Hymn uwielbienia (IV w.)',
+    rubric: 'Śpiewany lub odmawiany w uroczyste dziękczynienia, na zakończenie roku oraz w wielkie święta.',
+    paragraphs: [
+      'Ciebie, Boga, wysławiamy, Tobie, Panu wieczna chwała! Ciebie, Ojca, niebios bramy, Ciebie wielbi ziemia cała. Tobie wszyscy Aniołowie, Tobie Moce i Niebiosy, Cherubini, Serafini ślą wieczystej pieśni głosy: Święty, Święty, Święty Pan Bóg Zastępów!',
+      'Pełne są niebiosa i ziemia majestatu chwały Twojej. Ciebie chwali chwalebny chór Apostołów, Ciebie proroków chwalebny poczet, Ciebie wysławia zastęp męczenników w bieli.',
+      'Ciebie po całej ziemi wyznaje Kościół święty: Ojca niezmierzonego majestatu, godnego czci Twojego prawdziwego i jedynego Syna, oraz Ducha Świętego, Pocieszyciela.',
+      'Tyś Królem chwały, Chryste. Tyś Synem Ojca wiecznym. Tyś dla wyzwolenia człowieka nie wzgardził łonem Dziewicy. Tyś pokonał oścień śmierci i otworzyłeś wierzącym królestwo niebieskie.',
+      'Wybaw, Panie, lud swój i błogosław swojemu dziedzictwu. Prowadź nas i wywyższaj na wieki. W Tobie, Panie, położyłem nadzieję, nie zawstydzę się na wieki.',
+    ],
+  },
+  {
+    id: 'hymn-veni-creator',
+    category: 'HYMNY',
+    categoryLabel: 'Hymny liturgiczne',
+    title: 'O Stworzycielu, Duchu, przyjdź (Veni Creator Spiritus)',
+    authorOrSource: 'Hymn do Ducha Świętego',
+    paragraphs: [
+      'O Stworzycielu, Duchu, przyjdź, nawiedź dusz wiernych Tobie krąg, niebieską łaskę zesłać racz sercom, co dziełem są Twych rąk.',
+      'Pocieszycielem jesteś zwan i najwyższego Boga dar, Tyś namaszczeniem naszych dusz, zdrój żywy, miłość, ognia żar.',
+      'Ty darzysz łaską siedemkroć, bo moc z prawicy Ojca masz, przez Ojca obiecany nam, mową wzbogacasz język nasz.',
+      'Światłem rozjaśnij naszą myśl, w serca nam miłość świętą wlej i wątłą słabość naszych ciał pokrzep stałością mocy Swej.',
+      'Niech Ojcu chwała brzmi i Synu, co zmartwychwstał z martwych, cześć, wraz z Duchem, co pociesza nas, niech płynie chwała w każdy czas. Amen.',
+    ],
+  },
+  {
+    id: 'hymn-tantum-ergo',
+    category: 'HYMNY',
+    categoryLabel: 'Hymny liturgiczne',
+    title: 'Przed tak wielkim Sakramentem (Tantum ergo)',
+    authorOrSource: 'Św. Tomasz z Akwinu — Hymn eucharystyczny',
+    paragraphs: [
+      'Przed tak wielkim Sakramentem upadajmy wszyscy wraz; niech przed Nowym Testamentem starych praw ustąpi czas. Co dla zmysłów niepojęte, niech dopełni wiara w nas.',
+      'Bogu Ojcu i Synowi hołd po wszystkie nieśmy dni; niech podaje wiek wiekowi hymn tryumfu, dzięki, czci, a równemu Im Duchowi niechaj wieczna chwała brzmi. Amen.',
+      'K: Dałeś im chleb z nieba. W: Wszelką rozkosz w sobie mający.',
+      'Módlmy się: Boże, któryś nam w Najświętszym Sakramencie zostawił pamiątkę swojej Męki, daj nam, prosimy, tak czcić święte tajemnice Ciała i Krwi Twojej, abyśmy nieustannie doznawali owoców Twego odkupienia. Który żyjesz i królujesz na wieki wieków. Amen.',
+    ],
+  },
+  {
+    id: 'occ-vocations',
+    category: 'OKOLICZNOSCIOWE',
+    categoryLabel: 'Modlitwy okolicznościowe',
+    title: 'Modlitwa o powołania kapłańskie i zakonne',
+    paragraphs: [
+      'Jezu, Dobry Pasterzu, który nieustannie troszczysz się o swój Kościół, wzbudź w sercach młodych ludzi hojne powołania do służby przy Twoim ołtarzu i w życiu konsekrowanym.',
+      'Obdarz powołanych odwagą odpowiedzi na Twoje wezwanie, wytrwałością w formacji i głęboką miłością do Eucharystii oraz ludzi, do których ich posyłasz. Amen.',
+    ],
+  },
+  {
+    id: 'occ-faithful-departed',
+    category: 'OKOLICZNOSCIOWE',
+    categoryLabel: 'Modlitwy okolicznościowe',
+    title: 'Modlitwa za zmarłych (Wieczny odpoczynek)',
+    paragraphs: [
+      'Boże, Stwórco i Odkupicielu wszystkich wiernych, udziel duszom zmarłych naszych bliskich oraz wszystkich wiernych zmarłych odpuszczenia wszystkich grzechów, aby przez nasze pokorne modlitwy dostąpiły miłosierdzia, którego zawsze pragnęły.',
+      'Wieczny odpoczynek racz im dać, Panie, a światłość wiekuista niechaj im świeci. Niech odpoczywają w pokoju wiecznym. Amen.',
+    ],
+  },
+  {
+    id: 'occ-general-intercessions',
+    category: 'OKOLICZNOSCIOWE',
+    categoryLabel: 'Modlitwy okolicznościowe',
+    title: 'Wzorzec modlitwy powszechnej (Modlitwy wiernych)',
+    rubric: 'Zgodnie z Ogólnym Wprowadzeniem do Mszału Rzymskiego modlitwa powszechna obejmuje cztery stałe intencje:',
+    paragraphs: [
+      '1. Za Kościół święty — aby zachowany w jedności i pokoju wiernie głosił Ewangelię wszystkim narodom. Ciebie prosimy… (W: Wysłuchaj nas, Panie).',
+      '2. Za rządzących państwami i o pokój na świecie — aby kierowali się sprawiedliwością, troską o dobro wspólne i poszanowaniem godności każdego człowieka. Ciebie prosimy…',
+      '3. Za cierpiących, ubogich, chorych i prześladowanych — aby doznali pocieszenia, pomocy bliźnich i mocy płynącej z krzyża Chrystusa. Ciebie prosimy…',
+      '4. Za naszą wspólnotę parafialną i naszych zmarłych — abyśmy trwając w wierze i miłości, spotkali się wszyscy w domu Ojca. Ciebie prosimy…',
+    ],
+  },
+];

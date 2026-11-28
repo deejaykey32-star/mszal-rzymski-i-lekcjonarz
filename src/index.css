@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --missal-paper: #faf7f2;
+    --missal-surface: #f2ece1;
+    --missal-ink: #1c1917;
+    --missal-muted: #57534e;
+    --missal-rubric: #991b1b;
+    --missal-border: #e5ddd0;
+  }
+
+  .dark {
+    --missal-paper: #161412;
+    --missal-surface: #1f1c19;
+    --missal-ink: #ebe5dc;
+    --missal-muted: #a8a29e;
+    --missal-rubric: #e06c6c;
+    --missal-border: #2e2924;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--missal-paper);
+    color: var(--missal-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-liturgy {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.font-ui {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.rubric {
+  color: var(--missal-rubric);
+}
+
+.drop-cap::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.1rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.82;
+  margin-right: 0.55rem;
+  margin-top: 0.25rem;
+  color: var(--missal-rubric);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-modal > #root > :not(.print-modal-portal) {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-full {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Mszał Rzymski i Lekcjonarz",
+  "description": "Cyfrowy mszał rzymski z lekcjonarzami, kalendarzem liturgicznym oraz pełnymi tekstami obrzędów mszy świętej na każdy dzień roku.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
