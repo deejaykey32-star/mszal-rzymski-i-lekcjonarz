@@ -18,6 +18,7 @@ export interface MissalPreferences {
   fontSize: 'sm' | 'base' | 'lg';
   lectorVoice: string;
   playbackRate: number;
+  language: string;
 }
 
 const DEFAULT_PREFS: MissalPreferences = {
@@ -26,6 +27,7 @@ const DEFAULT_PREFS: MissalPreferences = {
   fontSize: 'base',
   lectorVoice: 'auto-pl',
   playbackRate: 1.0,
+  language: 'pl',
 };
 
 const DEFAULT_ORDO_FORMS: OrdoFormSelections = {
@@ -77,9 +79,10 @@ function safeReadJson<T>(key: string, fallback: T): T {
 }
 
 export function useMissalStorage() {
-  const [prefs, setPrefs] = useState<MissalPreferences>(() =>
-    safeReadJson(STORAGE_KEYS.PREFS, DEFAULT_PREFS)
-  );
+  const [prefs, setPrefs] = useState<MissalPreferences>(() => ({
+    ...DEFAULT_PREFS,
+    ...safeReadJson<Partial<MissalPreferences>>(STORAGE_KEYS.PREFS, DEFAULT_PREFS),
+  }));
   const [ordoForms, setOrdoForms] = useState<OrdoFormSelections>(() =>
     safeReadJson(STORAGE_KEYS.ORDO_FORMS, DEFAULT_ORDO_FORMS)
   );

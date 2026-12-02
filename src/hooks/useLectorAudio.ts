@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { translateTextForLector } from '../lib/translation';
 
 export interface LectorTrack {
   id: string;
@@ -48,7 +49,11 @@ function splitIntoSpeechChunks(text: string): string[] {
   return chunks;
 }
 
-export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
+export function useLectorAudio(
+  preferredVoiceId: string,
+  playbackRate: number,
+  language = 'pl'
+) {
   const [status, setStatus] = useState<LectorStatus>('idle');
   const [queue, setQueue] = useState<LectorTrack[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -62,9 +67,11 @@ export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
   const currentChunksRef = useRef<string[]>([]);
   const activeVoiceIdRef = useRef<string>(preferredVoiceId);
   const activeRateRef = useRef<number>(playbackRate);
+  const activeLangRef = useRef<string>(language);
 
   activeVoiceIdRef.current = preferredVoiceId;
   activeRateRef.current = playbackRate;
+  activeLangRef.current = language || 'pl';
 
   const currentTrack = queue[currentIndex] || null;
 
@@ -73,23 +80,25 @@ export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
       return;
     }
 
+    const langPrefix = (language || 'pl').toLowerCase().split('-')[0];
+
     const loadVoices = () => {
       const voices = window.speechSynthesis.getVoices();
       rawVoicesRef.current = voices;
 
-      const polishVoices = voices.filter((v) =>
-        v.lang.toLowerCase().startsWith('pl')
+      const matchingVoices = voices.filter((v) =>
+        v.lang.toLowerCase().startsWith(langPrefix)
       );
-      const list = polishVoices.length > 0 ? polishVoices : voices.slice(0, 12);
+      const list = matchingVoices.length > 0 ? matchingVoices : voices.slice(0, 12);
 
       const mapped: BrowserVoiceOption[] = [
         {
           id: 'auto-pl',
           label:
-            polishVoices.length > 0
-              ? `Domyślny polski (${polishVoices[0].name})`
-              : 'Domyślny głos przeglądarki (pl-PL)',
-          lang: 'pl-PL',
+            matchingVoices.length > 0
+              ? `Domyślny (${matchingVoices[0].name})`
+              : `Domyślny głos przeglądarki (${language || 'pl-PL'})`,
+          lang: language || 'pl-PL',
           voiceURI: '',
         },
         ...list.map((v) => ({
@@ -107,7 +116,7 @@ export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
     return () => {
       window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
     };
-  }, []);
+  }, [language]);
 
   const stopAudio = useCallback(() => {
     sessionRef.current += 1;
@@ -153,11 +162,24 @@ export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
         if (trackIdx + 1 < tracks.length) {
           const nextTrackIdx = trackIdx + 1;
           setCurrentIndex(nextTrackIdx);
-          currentChunksRef.current = splitIntoSpeechChunks(
-            tracks[nextTrackIdx].text
-          );
-          chunkIndexRef.current = 0;
-          speakNextChunk(tracks, nextTrackIdx, 0, sessionId);
+          const nextLang = activeLangRef.current;
+          if (nextLang.toLowerCase() !== 'pl') {
+            setStatus('loading');
+            void translateTextForLector(tracks[nextTrackIdx].text, nextLang).then(
+              (translated) => {
+                if (sessionRef.current !== sessionId) return;
+                currentChunksRef.current = splitIntoSpeechChunks(translated);
+                chunkIndexRef.current = 0;
+                speakNextChunk(tracks, nextTrackIdx, 0, sessionId);
+              }
+            );
+          } else {
+            currentChunksRef.current = splitIntoSpeechChunks(
+              tracks[nextTrackIdx].text
+            );
+            chunkIndexRef.current = 0;
+            speakNextChunk(tracks, nextTrackIdx, 0, sessionId);
+          }
         } else {
           setStatus('idle');
         }
@@ -165,15 +187,17 @@ export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
       }
 
       chunkIndexRef.current = chunkIdx;
+      const targetLang = activeLangRef.current;
+      const targetLangPrefix = targetLang.toLowerCase().split('-')[0];
       const utterance = new SpeechSynthesisUtterance(chunks[chunkIdx]);
-      utterance.lang = 'pl-PL';
+      utterance.lang = targetLang === 'pl' ? 'pl-PL' : targetLang;
       utterance.rate = activeRateRef.current;
       utterance.pitch = track.role === 'prayer' ? 0.96 : 1.0;
 
       const voices = rawVoicesRef.current;
       const selectedVoice =
         voices.find((v) => v.voiceURI === activeVoiceIdRef.current) ||
-        voices.find((v) => v.lang.toLowerCase().startsWith('pl'));
+        voices.find((v) => v.lang.toLowerCase().startsWith(targetLangPrefix));
 
       if (selectedVoice) {
         utterance.voice = selectedVoice;
@@ -225,6 +249,19 @@ export function useLectorAudio(preferredVoiceId: string, playbackRate: number) {
 
       setIsVisible(true);
       setErrorMessage(null);
+
+      const targetLang = activeLangRef.current;
+      if (targetLang.toLowerCase() !== 'pl') {
+        setStatus('loading');
+        void translateTextForLector(track.text, targetLang).then((translated) => {
+          if (sessionRef.current !== sessionId) return;
+          currentChunksRef.current = splitIntoSpeechChunks(translated);
+          chunkIndexRef.current = 0;
+          speakNextChunk(tracks, idx, 0, sessionId);
+        });
+        return;
+      }
+
       currentChunksRef.current = splitIntoSpeechChunks(track.text);
       chunkIndexRef.current = 0;
 

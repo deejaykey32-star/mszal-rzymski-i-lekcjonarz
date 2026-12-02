@@ -11,6 +11,7 @@ import {
 import { AdditionalPrayersView } from './components/AdditionalPrayersView';
 import { CalendarView } from './components/CalendarView';
 import { FavoritesAndBookmarksView } from './components/FavoritesAndBookmarksView';
+import { LanguageSelector } from './components/LanguageSelector';
 import { LectorPlayerBar } from './components/LectorPlayerBar';
 import { LiturgyView } from './components/LiturgyView';
 import { MissalNavSidebar } from './components/MissalNavSidebar';
@@ -20,6 +21,7 @@ import { getReadingsForDay } from './data/lectionary';
 import { getFormularyForDay } from './data/propers';
 import { useLectorAudio } from './hooks/useLectorAudio';
 import { useMissalStorage } from './hooks/useMissalStorage';
+import { applyPageLanguage } from './lib/translation';
 import {
   addDays,
   getLiturgicalDay,
@@ -40,6 +42,8 @@ export default function App() {
   const [highlightedPrayerId, setHighlightedPrayerId] = useState<string | null>(null);
   const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
   const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [translationError, setTranslationError] = useState<string | null>(null);
 
   const {
     prefs,
@@ -55,7 +59,36 @@ export default function App() {
     removeRibbon,
   } = useMissalStorage();
 
-  const lector = useLectorAudio(prefs.lectorVoice, prefs.playbackRate);
+  const lector = useLectorAudio(prefs.lectorVoice, prefs.playbackRate, prefs.language);
+
+  // Restore saved non-Polish language on initial load
+  useEffect(() => {
+    if (prefs.language && prefs.language !== 'pl') {
+      setIsTranslating(true);
+      void applyPageLanguage(prefs.language).then((ok) => {
+        setIsTranslating(false);
+        if (!ok) {
+          setTranslationError(
+            'Nie udało się załadować translatora. Sprawdź połączenie z internetem lub blokadę reklam.'
+          );
+        }
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSelectLanguage = async (langCode: string) => {
+    setTranslationError(null);
+    setPrefs((p) => ({ ...p, language: langCode }));
+    setIsTranslating(true);
+    const ok = await applyPageLanguage(langCode);
+    setIsTranslating(false);
+    if (!ok) {
+      setTranslationError(
+        'Nie udało się uruchomić tłumaczenia. Sprawdź połączenie lub wyłącz blokadę skryptów Google Translate.'
+      );
+    }
+  };
 
   const liturgicalDay = useMemo(
     () => getLiturgicalDay(selectedDateIso),
@@ -219,7 +252,14 @@ export default function App() {
           </div>
 
           {/* Reading Comfort & Display Controls */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <LanguageSelector
+              currentLanguage={prefs.language || 'pl'}
+              isTranslating={isTranslating}
+              translationError={translationError}
+              onSelectLanguage={handleSelectLanguage}
+            />
+
             <div className="flex items-center border border-stone-300 dark:border-stone-700 rounded overflow-hidden">
               {(['sm', 'base', 'lg'] as const).map((sz, idx) => (
                 <button
